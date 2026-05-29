@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuminSDK Gxmes</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; background: #0a0e14; }
+    #games { width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="games"></div>
+  <script src="/assets/js/anym.js?v=3"></script>
+  <script src="https://cdn.jsdelivr.net/gh/luminsdk/script@latest/lumin.min.js"></script>
+  <script>
+    Lumin.init({
+      container: '#games',
+      theme: 'dark',
+      limit: 0
+    });
+  </script>
+</body>
+</html>

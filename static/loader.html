@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+        <link rel="manifest" href="/site.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Arctic 1.0" />
+    <link rel="icon" href="/assets/img/doge2.jpg" />
+    <link rel="stylesheet" href="/assets/css/ubar.css?v=3" />
+    <link rel="stylesheet" href="/assets/css/tabs.css?v=3" />
+    <script src="/assets/js/cdn-rocket.js?v=3"></script>
+    <script src="/assets/js/anym.js?v=3"></script>
+    <title>Arctic 1.0</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6YEQ7Q0XRC"></script>
+    <script src="/assets/js/preload.js?v=3"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      (gtag('js', new Date()), gtag('config', 'G-6YEQ7Q0XRC'));
+    </script>
+    <style>
+      #loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease-out;
+      }
+
+      #loading-screen.fade-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .spinner {
+        width: 44px;
+        height: 44px;
+        animation: spinner-y0fdc1 2s infinite ease;
+        transform-style: preserve-3d;
+      }
+
+      .spinner > div {
+        background-color: rgba(0, 77, 255, 0.2);
+        height: 100%;
+        position: absolute;
+        width: 100%;
+        border: 2px solid #004dff;
+      }
+
+      .spinner div:nth-of-type(1) {
+        transform: translateZ(-22px) rotateY(180deg);
+      }
+
+      .spinner div:nth-of-type(2) {
+        transform: rotateY(-270deg) translateX(50%);
+        transform-origin: top right;
+      }
+
+      .spinner div:nth-of-type(3) {
+        transform: rotateY(270deg) translateX(-50%);
+        transform-origin: center left;
+      }
+
+      .spinner div:nth-of-type(4) {
+        transform: rotateX(90deg) translateY(-50%);
+        transform-origin: top center;
+      }
+
+      .spinner div:nth-of-type(5) {
+        transform: rotateX(-90deg) translateY(50%);
+        transform-origin: bottom center;
+      }
+
+      .spinner div:nth-of-type(6) {
+        transform: translateZ(22px);
+      }
+
+      @keyframes spinner-y0fdc1 {
+        0% {
+          transform: rotate(45deg) rotateX(-25deg) rotateY(25deg);
+        }
+
+        50% {
+          transform: rotate(45deg) rotateX(-385deg) rotateY(25deg);
+        }
+
+        100% {
+          transform: rotate(45deg) rotateX(-385deg) rotateY(385deg);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="loading-screen" style="display: none">
+      <div class="spinner">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+    <div id="urlBar">
+      <button class="btn btn-sm btn-ghost btn-circle" onclick="back()">
+        <i data-lucide="chevron-left"></i></button
+      ><button class="btn btn-sm btn-ghost btn-circle" onclick="forward()">
+        <i data-lucide="chevron-right"></i></button
+      ><button class="btn btn-sm btn-ghost btn-circle" onclick="reload()">
+        <i data-lucide="rotate-cw" class="icon"></i></button
+      ><input
+        placeholder="Search Or Type URL"
+        class="input searchBar"
+        id="searchBar"
+        style="outline: none"
+      /><i
+        data-lucide="search"
+        class="search"
+        style="width: 15px; left: 133px; color: rgb(140, 148, 160)"
+      ></i
+      ><button class="btn btn-sm btn-ghost btn-circle" id="tabs">
+        <i data-lucide="folder" class="icon"></i></button
+      ><button class="btn btn-sm btn-ghost btn-circle" onclick="openWindow()">
+        <i data-lucide="square-arrow-out-up-right" class="icon"></i></button
+      ><button class="btn btn-sm btn-ghost btn-circle" id="more">
+        <i data-lucide="menu" class="icon"></i>
+      </button>
+    </div>
+    <div id="menu">
+      <button class="btn btn-sm" onclick="exit()" style="margin-top: -46px">
+        <i data-lucide="house" class="icon" style="width: 17px"></i>Return</button
+      ><button class="btn btn-sm" onclick="hideBar()">
+        <i data-lucide="eye-off" class="icon"></i>Hide Bar</button
+      ><button class="btn btn-sm" onclick="toggleFs()">
+        <i data-lucide="minimize" class="icon"></i>Fullscreen</button
+      ><button class="btn btn-sm" onclick="devTools()">
+        <i data-lucide="terminal" class="icon"></i>DevTools
+      </button>
+    </div>
+    <div id="sidebar">
+      <button
+        class="btn btn-sm btn-ghost btn-circle"
+        onclick="createIframe()"
+        style="position: absolute; margin-top: -45px; left: 9px"
+      >
+        <i data-lucide="plus"></i></button
+      ><button
+        class="btn btn-sm btn-ghost btn-circle"
+        onclick="toggleSidebar()"
+        style="position: absolute; margin-top: -45px; right: 9px"
+      >
+        <i data-lucide="x"></i>
+      </button>
+      <div id="tabList" class="tab-buttons themesExcluded"></div>
+    </div>
+    <div class="iframe-container" id="iframe-container">
+      <iframe src="loading.html" id="loader" title="Loading.." style="display: block"></iframe
+      ><iframe
+        id="siteurl"
+        title="tab1"
+        class="first"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-orientation-lock allow-modals allow-top-navigation allow-downloads"
+      ></iframe>
+    </div>
+    <script src="/baremux/index.js?v=3"></script>
+    <script src="/wk/wk2.js?v=3"></script>
+    <script src="/assets/js/themes.js?v=3"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="/assets/js/loader.js?v=3"></script>
+    <script src="/assets/js/tabs.js?v=3"></script>
+    <script>
+      startInterval();
+    </script>
+    <script>
+      if ('true' === localStorage.getItem('loadingScreenDisabled'))
+        ((document.getElementById('loading-screen').style.display = 'none'),
+          (document.body.style.overflow = ''));
+      else {
+        ((document.getElementById('loading-screen').style.display = 'flex'),
+          (document.body.style.overflow = 'hidden'),
+          window.addEventListener('load', function () {
+            const e = document.getElementById('loading-screen');
+            (e.classList.add('fade-out'),
+              setTimeout(function () {
+                ((e.style.display = 'none'), (document.body.style.overflow = ''));
+              }, 500));
+          }));
+      }
+    </script>
+
+    <script>
+      (function () {
+        var SEARCH_COOLDOWN = 7000;
+        var FRAME_COOLDOWN  = 3000;
+        var lastSearchNav   = 0;
+        var lastFrameLoad   = 0;
+        var isSystemNav     = false;
+        var firstLoad       = true;
+        var pendingNav      = null;  // UV URL to load after countdown ends
+        var autoNavPending  = false; // bypass rate limit for the post-countdown navigation
+
+        var BLOCKED_DOMAINS = [
+          'pornhub.com','xvideos.com','xnxx.com','redtube.com','youporn.com',
+          'tube8.com','xhamster.com','sex.com','porn.com','brazzers.com',
+          'spankbang.com','eporner.com','beeg.com','youjizz.com','fuq.com',
+          '4tube.com','hdzog.com','sunporno.com','txxx.com','slutload.com',
+          'drtuber.com','tnaflix.com','nuvid.com','hclips.com','wetplace.com',
+          'fux.com','porndig.com','cumlouder.com','livejasmin.com',
+          'chaturbate.com','cam4.com','myfreecams.com','bongacams.com',
+          'stripchat.com','xfantazy.com','hpornhub.com','alotporn.com',
+          'bravotube.net','megatube.xxx','hdtube.xxx','sexvid.xxx'
+        ];
+        var BLOCKED_TLDS = ['.xxx', '.porn', '.sex', '.adult'];
+
+        function isBlocked(url) {
+          if (!url) return false;
+          try {
+            var h = new URL(/^https?:\/\//.test(url) ? url : 'https://' + url)
+              .hostname.replace(/^www\./, '');
+            for (var i = 0; i < BLOCKED_TLDS.length; i++)
+              if (h.endsWith(BLOCKED_TLDS[i])) return true;
+            for (var j = 0; j < BLOCKED_DOMAINS.length; j++)
+              if (h === BLOCKED_DOMAINS[j] || h.endsWith('.' + BLOCKED_DOMAINS[j])) return true;
+          } catch (e) {}
+          return false;
+        }
+
+        var BLOCKED_HTML =
+          '<html><body style="background:#000;color:#fff;font-family:poppins,sans-serif;' +
+          'display:flex;flex-direction:column;align-items:center;justify-content:center;' +
+          'height:100vh;margin:0;gap:14px">' +
+          '<h2 style="margin:0">🚫 Site Blocked</h2>' +
+          '<p style="margin:0;color:#aaa">This site is not allowed on Arctic 1.0.</p>' +
+          '</body></html>';
+
+        function rateHTML(secs) {
+          return '<!DOCTYPE html><html><head><style>' +
+            'body{background:#000;color:#fff;font-family:poppins,sans-serif;' +
+            'display:flex;flex-direction:column;align-items:center;justify-content:center;' +
+            'height:100vh;margin:0;gap:14px;transition:opacity 0.5s ease-out}' +
+            '#count{font-size:2rem;font-weight:bold;color:#4488ff}' +
+            '</style></head><body>' +
+            '<h2 style="margin:0">⏳ Slow down</h2>' +
+            '<p style="margin:0;color:#aaa">Wait <span id="count">' + secs + '</span> second' +
+            (secs !== 1 ? 's' : '') + ' before navigating again.</p>' +
+            '<script>' +
+            'var n=' + secs + ';var el=document.getElementById("count");' +
+            'var iv=setInterval(function(){n--;el.textContent=n;' +
+            'if(n<=0){clearInterval(iv);document.body.style.opacity="0";' +
+            'setTimeout(function(){window.parent.postMessage("arctic-rate-done","*");},500);}},1000);' +
+            '<\/script></body></html>';
+        }
+
+        var siteIframe = document.getElementById('siteurl');
+
+        function setPage(html) {
+          isSystemNav = true;
+          siteIframe.srcdoc = html;
+        }
+
+        // After countdown: navigate to the page that was rate-limited, not welcome.html
+        window.addEventListener('message', function (e) {
+          if (e.data !== 'arctic-rate-done') return;
+          isSystemNav = true;
+          if (pendingNav) {
+            autoNavPending = true;
+            siteIframe.src = pendingNav;
+            siteIframe.removeAttribute('srcdoc');
+            pendingNav = null;
+          } else {
+            siteIframe.src = 'welcome.html';
+            siteIframe.removeAttribute('srcdoc');
+          }
+        });
+
+        // MutationObserver intercepts src set by loader.js
+        var observer = new MutationObserver(function (mutations) {
+          for (var i = 0; i < mutations.length; i++) {
+            if (mutations[i].attributeName !== 'src') continue;
+            var newSrc = siteIframe.getAttribute('src');
+            if (!newSrc || newSrc === 'welcome.html') continue;
+
+            // Let post-countdown auto-navigation through without re-checking the limit
+            if (autoNavPending) {
+              autoNavPending = false;
+              lastSearchNav = Date.now();
+              return;
+            }
+
+            var decoded = decode(newSrc);
+            if (!decoded) continue;
+
+            if (isBlocked(decoded)) {
+              setPage(BLOCKED_HTML);
+              return;
+            }
+
+            var now = Date.now();
+            var elapsed = now - lastSearchNav;
+            if (elapsed < SEARCH_COOLDOWN) {
+              pendingNav = newSrc;
+              setPage(rateHTML(Math.ceil((SEARCH_COOLDOWN - elapsed) / 1000)));
+              return;
+            }
+            lastSearchNav = now;
+          }
+        });
+
+        observer.observe(siteIframe, { attributes: true, attributeFilter: ['src'] });
+
+        // In-frame navigation: porn block + 3s rate limit
+        siteIframe.addEventListener('load', function () {
+          if (isSystemNav) { isSystemNav = false; return; }
+          if (firstLoad)   { firstLoad = false; lastFrameLoad = Date.now(); return; }
+
+          var href = '';
+          try { href = siteIframe.contentWindow.location.href; } catch (e) {}
+
+          var decoded = decode(href);
+          if (decoded && isBlocked(decoded)) { setPage(BLOCKED_HTML); return; }
+
+          var now = Date.now();
+          var elapsed = now - lastFrameLoad;
+          if (elapsed < FRAME_COOLDOWN) {
+            pendingNav = href;
+            setPage(rateHTML(Math.ceil((FRAME_COOLDOWN - elapsed) / 1000)));
+            return;
+          }
+          lastFrameLoad = now;
+        });
+      })();
+    </script>
+  </body>
+</html>

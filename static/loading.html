@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+        <link rel="manifest" href="/site.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Arctic 1.0" />
+    <link rel="icon" id="icon" href="/assets/img/doge2.jpg" />
+    <link rel="stylesheet" href="/assets/css/app.css?v=3" />
+    <script src="/assets/js/anym.js?v=3"></script>
+    <!-- Ad auto-tag script removed -->
+    <title>Classroom</title>
+    <style>
+      body {
+        background-color: #000;
+      }
+
+      .spinner {
+        width: 44px;
+        height: 44px;
+        animation: spinner-y0fdc1 2s infinite ease;
+        transform-style: preserve-3d;
+      }
+
+      .spinner > div {
+        background-color: rgba(0, 77, 255, 0.2);
+        height: 100%;
+        position: absolute;
+        width: 100%;
+        border: 2px solid #004dff;
+      }
+
+      .spinner div:nth-of-type(1) { transform: translateZ(-22px) rotateY(180deg); }
+      .spinner div:nth-of-type(2) { transform: rotateY(-270deg) translateX(50%); transform-origin: top right; }
+      .spinner div:nth-of-type(3) { transform: rotateY(270deg) translateX(-50%); transform-origin: center left; }
+      .spinner div:nth-of-type(4) { transform: rotateX(90deg) translateY(-50%); transform-origin: top center; }
+      .spinner div:nth-of-type(5) { transform: rotateX(-90deg) translateY(50%); transform-origin: bottom center; }
+      .spinner div:nth-of-type(6) { transform: translateZ(22px); }
+
+      @keyframes spinner-y0fdc1 {
+        0%   { transform: rotate(45deg) rotateX(-25deg) rotateY(25deg); }
+        50%  { transform: rotate(45deg) rotateX(-385deg) rotateY(25deg); }
+        100% { transform: rotate(45deg) rotateX(-385deg) rotateY(385deg); }
+      }
+    </style>
+    <script>
+      (function () {
+        let isTop = false;
+        try {
+          isTop = window.self === window.top;
+        } catch {
+          isTop = false;
+        }
+
+        if (!isTop) return;
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag =
+          window.gtag ||
+          function () {
+            dataLayer.push(arguments);
+          };
+
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-6YEQ7Q0XRC';
+        document.head.appendChild(tag);
+
+        gtag('js', new Date());
+        gtag('config', 'G-6YEQ7Q0XRC');
+      })();
+    </script>
+    <script src="/assets/js/param.js?v=3"></script>
+</head>
+
+  <body>
+    <br />
+    <div
+      class="themesExcluded"
+      style="justify-content: center; align-items: center; display: flex; height: 50vh"
+    >
+      <div class="spinner"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    </div>
+    <script src="/assets/js/themes.js?v=3"></script>
+    <script>
+      var nav = document.querySelectorAll('nav');
+      nav.forEach(function (e) {
+        ((e.style.transition = '1s'),
+          (e.style.backgroundColor = 'rgba(255, 251, 0, 0)'),
+          (e.style.border = '1px solid transparent'),
+          (e.style.boxShadow = '0 0 8px transparent'),
+          (e.style.opacity = '100%'));
+      });
+    </script>
+    <script src="/wk/wk2.js?v=3"></script>
+    <script src="/wk/wk3.js?v=3"></script>
+    <script src="/assets/js/main.js?v=3"></script>
+  </body>
+</html>
